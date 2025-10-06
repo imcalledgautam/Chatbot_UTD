@@ -11,11 +11,16 @@ with open("utd_data.json", "r", encoding="utf-8") as file2:
 # Merge the two lists (assuming both files contain lists of dictionaries)
 merged_data = data1 + data2  # Combine lists
 
-# Remove duplicates if needed (based on URL)
-unique_data = {item["url"]: item for item in merged_data}.values()
+# Remove duplicates based on URL while preserving order
+seen_urls = set()
+unique_data = []
+for item in merged_data:
+    if item["url"] not in seen_urls:
+        seen_urls.add(item["url"])
+        unique_data.append(item)
 
 # Save the merged file
 with open("merged_data.json", "w", encoding="utf-8") as output:
-    json.dump(list(unique_data), output, indent=4)
+    json.dump(unique_data, output, indent=4)
 
 print("Merging complete. Saved as merged_data.json")
