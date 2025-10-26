@@ -1,0 +1,60 @@
+{
+  "compliance_rules": [
+    {
+      "id": "RULE-001",
+      "category": "Authentication",
+      "rule": "All endpoints except health check must require authentication",
+      "severity": "Critical",
+      "validation": "Check that 401 is returned for unauthenticated requests"
+    },
+    {
+      "id": "RULE-002",
+      "category": "Data Validation",
+      "rule": "Email addresses must be validated and unique",
+      "severity": "High",
+      "validation": "Verify email format validation and uniqueness constraint"
+    },
+    {
+      "id": "RULE-003",
+      "category": "Financial",
+      "rule": "Transfer amounts must be positive",
+      "severity": "Critical",
+      "validation": "Test that negative or zero amounts are rejected"
+    },
+    {
+      "id": "RULE-004",
+      "category": "Financial",
+      "rule": "Transfers must validate sufficient balance",
+      "severity": "Critical",
+      "validation": "Test that transfers exceeding balance are rejected"
+    },
+    {
+      "id": "RULE-005",
+      "category": "Financial",
+      "rule": "Account balances cannot be negative",
+      "severity": "Critical",
+      "validation": "Verify balance constraints are enforced"
+    },
+    {
+      "id": "RULE-006",
+      "category": "Audit",
+      "rule": "All transactions must be logged with timestamps",
+      "severity": "High",
+      "validation": "Check that transaction logs include timestamps"
+    },
+    {
+      "id": "RULE-007",
+      "category": "Error Handling",
+      "rule": "Failed operations must return appropriate error codes",
+      "severity": "Medium",
+      "validation": "Verify correct HTTP status codes for error scenarios"
+    },
+    {
+      "id": "RULE-008",
+      "category": "Data Integrity",
+      "rule": "Account IDs must be unique and immutable",
+      "severity": "Critical",
+      "validation": "Test that duplicate account IDs are prevented"
+    }
+  ]
+}

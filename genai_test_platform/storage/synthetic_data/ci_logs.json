@@ -1,0 +1,274 @@
+{
+  "ci_logs": [
+    {
+      "run_id": "RUN-1000",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-26T20:29:12.109114",
+      "completed_at": "2025-10-26T20:53:12.109114",
+      "duration_seconds": 1362,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 80
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 575,
+          "tests_passed": 58,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 207
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1001",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-25T20:29:12.109149",
+      "completed_at": "2025-10-25T20:34:12.109149",
+      "duration_seconds": 1682,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 30
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 310,
+          "tests_passed": 73,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 173
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1002",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-24T20:29:12.109164",
+      "completed_at": "2025-10-24T20:50:12.109164",
+      "duration_seconds": 439,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 94
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 325,
+          "tests_passed": 90,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 295
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1003",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-23T20:29:12.109175",
+      "completed_at": "2025-10-23T20:46:12.109175",
+      "duration_seconds": 1130,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 85
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 406,
+          "tests_passed": 93,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 171
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1004",
+      "workflow": "CI/CD Pipeline",
+      "status": "failure",
+      "started_at": "2025-10-22T20:29:12.109188",
+      "completed_at": "2025-10-22T20:43:12.109188",
+      "duration_seconds": 410,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "failure",
+          "duration": 83
+        },
+        {
+          "name": "test",
+          "status": "failure",
+          "duration": 180,
+          "tests_passed": 58,
+          "tests_failed": 5
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 126
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1005",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-21T20:29:12.109200",
+      "completed_at": "2025-10-21T20:48:12.109200",
+      "duration_seconds": 1449,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 95
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 557,
+          "tests_passed": 84,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 214
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1006",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-20T20:29:12.109209",
+      "completed_at": "2025-10-20T20:46:12.109209",
+      "duration_seconds": 1558,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 57
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 374,
+          "tests_passed": 62,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 291
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1007",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-19T20:29:12.109219",
+      "completed_at": "2025-10-19T20:37:12.109219",
+      "duration_seconds": 1630,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 68
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 226,
+          "tests_passed": 90,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 148
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1008",
+      "workflow": "CI/CD Pipeline",
+      "status": "success",
+      "started_at": "2025-10-18T20:29:12.109227",
+      "completed_at": "2025-10-18T20:58:12.109227",
+      "duration_seconds": 1607,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "success",
+          "duration": 76
+        },
+        {
+          "name": "test",
+          "status": "success",
+          "duration": 302,
+          "tests_passed": 87,
+          "tests_failed": 0
+        },
+        {
+          "name": "build",
+          "status": "success",
+          "duration": 107
+        }
+      ]
+    },
+    {
+      "run_id": "RUN-1009",
+      "workflow": "CI/CD Pipeline",
+      "status": "failure",
+      "started_at": "2025-10-17T20:29:12.109236",
+      "completed_at": "2025-10-17T20:37:12.109236",
+      "duration_seconds": 486,
+      "jobs": [
+        {
+          "name": "lint",
+          "status": "failure",
+          "duration": 68
+        },
+        {
+          "name": "test",
+          "status": "failure",
+          "duration": 351,
+          "tests_passed": 57,
+          "tests_failed": 14
+        },
+        {
+          "name": "build",
+          "status": "failure",
+          "duration": 190
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+name: Generate Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo_url:
+        description: 'Repository URL to analyze'
+        required: false
+        default: ''
+      openapi_file:
+        description: 'Path to OpenAPI spec file'
+        required: false
+        default: ''
+  pull_request:
+    types: [labeled]
+
+jobs:
+  generate-tests:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'generate-tests')
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: |
+          cd genai_test_platform
+          pip install fastapi uvicorn streamlit requests pyyaml langchain sentence-transformers faker scikit-learn matplotlib pytest python-dotenv jinja2 httpx pandas numpy
+      
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve &
+          sleep 5
+          ollama pull mistral:7b
+      
+      - name: Generate synthetic data
+        run: |
+          cd genai_test_platform
+          python tools/make_synthetic_dataset.py
+      
+      - name: Start mock backend
+        run: |
+          cd genai_test_platform
+          uvicorn mock_backend.app:app --port 9000 &
+          sleep 5
+      
+      - name: Start main API
+        run: |
+          cd genai_test_platform
+          uvicorn app.main:app --port 8000 &
+          sleep 5
+      
+      - name: Upload OpenAPI spec
+        if: github.event.inputs.openapi_file != ''
+        run: |
+          cd genai_test_platform
+          curl -X POST http://localhost:8000/upload/openapi \
+            -F "file=@${{ github.event.inputs.openapi_file }}"
+      
+      - name: Ingest repository
+        if: github.event.inputs.repo_url != ''
+        run: |
+          cd genai_test_platform
+          curl -X POST http://localhost:8000/ingest \
+            -H "Content-Type: application/json" \
+            -d '{"repo_url": "${{ github.event.inputs.repo_url }}"}'
+      
+      - name: Generate test cases
+        run: |
+          cd genai_test_platform
+          curl -X POST http://localhost:8000/generate/tests \
+            -H "Content-Type: application/json" \
+            -d '{"query": "Generate comprehensive backend test cases", "top_k": 10}' \
+            -o generated_tests.json
+      
+      - name: Generate pytest scripts
+        run: |
+          cd genai_test_platform
+          curl -X POST http://localhost:8000/generate/scripts \
+            -H "Content-Type: application/json" \
+            -d '{"base_url": "http://localhost:9000", "group_by": "single"}'
+      
+      - name: Run generated tests
+        run: |
+          cd genai_test_platform
+          curl -X POST http://localhost:8000/run \
+            -H "Content-Type: application/json" \
+            -d '{"pytest_args": "-v"}' \
+            -o test_results.json
+      
+      - name: Upload test results
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-results
+          path: |
+            genai_test_platform/generated_tests.json
+            genai_test_platform/test_results.json
+            genai_test_platform/storage/outputs/
+            genai_test_platform/tests/generated/
+      
+      - name: Comment on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            const results = JSON.parse(fs.readFileSync('genai_test_platform/test_results.json', 'utf8'));
+            const summary = results.report.results.summary;
+            
+            const comment = `## 🤖 AI-Generated Test Results
+            
+            **Test Execution Summary:**
+            - Total Tests: ${summary.total}
+            - Passed: ${summary.passed} ✅
+            - Failed: ${summary.failed} ❌
+            - Pass Rate: ${summary.pass_rate}%
+            
+            **Duration:** ${summary.total_duration}s
+            
+            View detailed results in the artifacts.
+            `;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });

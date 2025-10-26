@@ -1,0 +1,12 @@
+{
+  "example_tests": [
+    {
+      "file": "test_users.py",
+      "content": "import pytest\nimport requests\n\ndef test_create_user_success():\n    response = requests.post('/api/v1/users', json={\n        'username': 'testuser',\n        'email': 'test@example.com'\n    })\n    assert response.status_code == 201\n    assert 'id' in response.json()\n\ndef test_create_user_duplicate_username():\n    requests.post('/api/v1/users', json={\n        'username': 'duplicate',\n        'email': 'user1@example.com'\n    })\n    \n    response = requests.post('/api/v1/users', json={\n        'username': 'duplicate',\n        'email': 'user2@example.com'\n    })\n    assert response.status_code == 409\n"
+    },
+    {
+      "file": "test_transfers.py",
+      "content": "import pytest\nimport requests\n\ndef test_transfer_success():\n    response = requests.post('/api/v1/transfers', json={\n        'from_account': 'ACC001',\n        'to_account': 'ACC002',\n        'amount': 100.00\n    })\n    assert response.status_code == 201\n    assert response.json()['status'] == 'COMPLETED'\n\ndef test_transfer_insufficient_balance():\n    response = requests.post('/api/v1/transfers', json={\n        'from_account': 'ACC001',\n        'to_account': 'ACC002',\n        'amount': 999999.00\n    })\n    assert response.status_code == 400\n    assert 'insufficient' in response.json()['detail'].lower()\n"
+    }
+  ]
+}
